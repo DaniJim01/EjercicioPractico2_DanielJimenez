@@ -1,0 +1,287 @@
+:root {
+  --mc-blue: #3652D9;
+  --mc-blue-dark: #2A3FB0;
+  --mc-purple: #7B5CFA;
+  --mc-blue-light: #EEF1FD;
+  --mc-text: #2B2E4A;
+  --mc-muted: #7B7F9E;
+  --mc-white: #FFFFFF;
+  --mc-border: #E4E7F5;
+  --mc-radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--mc-white);
+  color: var(--mc-text);
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* ===================== NAVBAR ===================== */
+.mc-navbar {
+  background: linear-gradient(90deg, var(--mc-blue) 0%, var(--mc-purple) 100%);
+  padding: 0.85rem 0;
+  box-shadow: 0 2px 10px rgba(54, 82, 217, 0.15);
+}
+
+.mc-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--mc-white) !important;
+  font-size: 1.35rem;
+}
+
+.mc-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
+  margin: 0 0.15rem;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem !important;
+  transition: background-color 0.15s ease;
+}
+
+.mc-navbar .nav-link:hover,
+.mc-navbar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--mc-white) !important;
+}
+
+.mc-navbar .btn-logout {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--mc-white);
+  border-radius: 8px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.mc-navbar .btn-logout:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--mc-white);
+}
+
+/* ===================== LAYOUT ===================== */
+.mc-content {
+  padding: 2.5rem 0 3rem 0;
+  min-height: calc(100vh - 160px);
+}
+
+.mc-page-title {
+  font-weight: 700;
+  color: var(--mc-text);
+  margin-bottom: 0.35rem;
+}
+
+.mc-page-subtitle {
+  color: var(--mc-muted);
+  margin-bottom: 2rem;
+}
+
+/* ===================== CARDS ===================== */
+.mc-card {
+  background: var(--mc-white);
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius);
+  box-shadow: 0 4px 18px rgba(54, 82, 217, 0.06);
+  padding: 1.75rem;
+}
+
+.mc-stat-card {
+  background: linear-gradient(135deg, var(--mc-blue) 0%, var(--mc-purple) 100%);
+  color: var(--mc-white);
+  border-radius: var(--mc-radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 6px 20px rgba(54, 82, 217, 0.25);
+}
+
+.mc-stat-card .mc-stat-number {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.mc-stat-card .mc-stat-label {
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+
+/* ===================== BOTONES ===================== */
+.btn-mc-primary {
+  background: linear-gradient(90deg, var(--mc-blue) 0%, var(--mc-purple) 100%);
+  border: none;
+  color: var(--mc-white);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.55rem 1.4rem;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.btn-mc-primary:hover {
+  opacity: 0.92;
+  color: var(--mc-white);
+  transform: translateY(-1px);
+}
+
+.btn-mc-outline {
+  border: 1.5px solid var(--mc-blue);
+  color: var(--mc-blue);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.5rem 1.3rem;
+  background: transparent;
+}
+
+.btn-mc-outline:hover {
+  background-color: var(--mc-blue-light);
+  color: var(--mc-blue-dark);
+}
+
+.btn-mc-danger {
+  border: 1.5px solid #E5566B;
+  color: #E5566B;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.35rem 0.9rem;
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.btn-mc-danger:hover {
+  background-color: #FDEEF0;
+  color: #C4364B;
+}
+
+/* ===================== TABLAS ===================== */
+.mc-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.mc-table thead th {
+  background-color: var(--mc-blue-light);
+  color: var(--mc-blue-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: none;
+  padding: 0.85rem 1rem;
+}
+
+.mc-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--mc-border);
+  vertical-align: middle;
+  color: var(--mc-text);
+}
+
+.mc-table tbody tr:hover {
+  background-color: var(--mc-blue-light);
+}
+
+.mc-badge {
+  border-radius: 20px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.mc-badge-active {
+  background-color: #E6F7EE;
+  color: #1D9A5E;
+}
+
+.mc-badge-inactive {
+  background-color: #FDEEF0;
+  color: #C4364B;
+}
+
+.mc-badge-role {
+  background-color: var(--mc-blue-light);
+  color: var(--mc-blue-dark);
+}
+
+/* ===================== FORMULARIOS ===================== */
+.form-label {
+  font-weight: 600;
+  color: var(--mc-text);
+  font-size: 0.9rem;
+}
+
+.form-control, .form-select {
+  border-radius: 10px;
+  border: 1.5px solid var(--mc-border);
+  padding: 0.55rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--mc-blue);
+  box-shadow: 0 0 0 0.2rem rgba(54, 82, 217, 0.15);
+}
+
+/* ===================== LOGIN ===================== */
+.mc-login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--mc-blue-light) 0%, var(--mc-white) 60%);
+}
+
+.mc-login-card {
+  background: var(--mc-white);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(54, 82, 217, 0.14);
+  padding: 2.75rem 2.5rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.mc-login-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--mc-blue) 0%, var(--mc-purple) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mc-white);
+  font-size: 1.5rem;
+  margin: 0 auto 1rem auto;
+}
+
+/* ===================== HERO / INDEX ===================== */
+.mc-hero {
+  background: linear-gradient(135deg, var(--mc-blue) 0%, var(--mc-purple) 100%);
+  border-radius: 20px;
+  color: var(--mc-white);
+  padding: 3.5rem 3rem;
+}
+
+.mc-hero h1 {
+  font-weight: 700;
+}
+
+.mc-feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background-color: var(--mc-blue-light);
+  color: var(--mc-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ===================== FOOTER ===================== */
+.mc-footer {
+  border-top: 1px solid var(--mc-border);
+  padding: 1.25rem 0;
+  color: var(--mc-muted);
+  font-size: 0.85rem;
+}

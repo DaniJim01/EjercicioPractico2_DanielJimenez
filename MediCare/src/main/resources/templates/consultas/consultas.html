@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(titulo='Consultas Avanzadas', content=~{::section})}">
+<body>
+<section>
+    <h2 class="mc-page-title">Consultas Avanzadas</h2>
+    <p class="mc-page-subtitle">Resultados de consultas derivadas y personalizadas (JPA / Hibernate).</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="mc-stat-card">
+                <div class="mc-stat-number" th:text="${totalActivas}">0</div>
+                <div class="mc-stat-label">Citas activas en total</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Consulta 1: por estado -->
+        <div class="col-lg-4">
+            <div class="mc-card h-100">
+                <h6 class="fw-semibold mb-3"><i class="bi bi-toggle2-on me-1"></i>Por estado</h6>
+                <form th:action="@{/consultas/por-estado}" method="get">
+                    <select class="form-select mb-3" name="activa" required>
+                        <option value="true">Activas</option>
+                        <option value="false">Inactivas</option>
+                    </select>
+                    <button type="submit" class="btn btn-mc-outline w-100">Buscar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Consulta 2: por rango de fechas -->
+        <div class="col-lg-4">
+            <div class="mc-card h-100">
+                <h6 class="fw-semibold mb-3"><i class="bi bi-calendar-range me-1"></i>Por rango de fechas</h6>
+                <form th:action="@{/consultas/por-fechas}" method="get">
+                    <input type="date" class="form-control mb-2" name="inicio" required/>
+                    <input type="date" class="form-control mb-3" name="fin" required/>
+                    <button type="submit" class="btn btn-mc-outline w-100">Buscar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Consulta 3: por especialidad -->
+        <div class="col-lg-4">
+            <div class="mc-card h-100">
+                <h6 class="fw-semibold mb-3"><i class="bi bi-search me-1"></i>Por especialidad</h6>
+                <form th:action="@{/consultas/por-especialidad}" method="get">
+                    <input type="text" class="form-control mb-3" name="especialidad" placeholder="Ej. Cardio" required/>
+                    <button type="submit" class="btn btn-mc-outline w-100">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="mc-card mt-4">
+        <h6 class="fw-semibold mb-3" th:text="${tipoConsulta} ?: 'Resultados'">Resultados</h6>
+        <div class="table-responsive">
+            <table class="mc-table">
+                <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Especialidad</th>
+                    <th>Fecha</th>
+                    <th>Costo</th>
+                    <th>Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="cita : ${resultados}">
+                    <td th:text="${cita.pacienteNombre}">Paciente</td>
+                    <td th:text="${cita.especialidad}">Especialidad</td>
+                    <td th:text="${cita.fecha}">2026-01-01</td>
+                    <td th:text="${'₡' + #numbers.formatDecimal(cita.costo, 0, 'COMMA', 0, 'POINT')}">₡0</td>
+                    <td>
+                        <span th:if="${cita.activa}" class="mc-badge mc-badge-active">Activa</span>
+                        <span th:unless="${cita.activa}" class="mc-badge mc-badge-inactive">Inactiva</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(resultados)}">
+                    <td colspan="5" class="text-center text-muted py-4">Realiza una consulta para ver resultados aquí.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

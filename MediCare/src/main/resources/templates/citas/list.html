@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(titulo='Citas Médicas', content=~{::section})}">
+<body>
+<section>
+    <div class="d-flex justify-content-between align-items-start flex-wrap mb-4">
+        <div>
+            <h2 class="mc-page-title">Citas Médicas</h2>
+            <p class="mc-page-subtitle mb-0">Consulta y administra las citas del centro de salud.</p>
+        </div>
+        <a th:href="@{/citas/nueva}" class="btn btn-mc-primary" sec:authorize="hasAnyAuthority('ROLE_ADMIN','ROLE_MEDICO')">
+            <i class="bi bi-plus-lg me-1"></i>Nueva Cita
+        </a>
+    </div>
+
+    <div class="mc-card">
+        <div class="table-responsive">
+            <table class="mc-table">
+                <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Especialidad</th>
+                    <th>Fecha</th>
+                    <th>Costo</th>
+                    <th>Estado</th>
+                    <th class="text-end" sec:authorize="hasAnyAuthority('ROLE_ADMIN','ROLE_MEDICO')">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="cita : ${citas}">
+                    <td th:text="${cita.pacienteNombre}">Paciente</td>
+                    <td th:text="${cita.especialidad}">Especialidad</td>
+                    <td th:text="${cita.fecha}">2026-01-01</td>
+                    <td th:text="${'₡' + #numbers.formatDecimal(cita.costo, 0, 'COMMA', 0, 'POINT')}">₡0</td>
+                    <td>
+                        <span th:if="${cita.activa}" class="mc-badge mc-badge-active">Activa</span>
+                        <span th:unless="${cita.activa}" class="mc-badge mc-badge-inactive">Inactiva</span>
+                    </td>
+                    <td class="text-end" sec:authorize="hasAnyAuthority('ROLE_ADMIN','ROLE_MEDICO')">
+                        <a th:href="@{/citas/editar/{id}(id=${cita.id})}" class="btn btn-sm btn-mc-outline me-1">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a th:href="@{/citas/eliminar/{id}(id=${cita.id})}" class="btn btn-sm btn-mc-danger"
+                           onclick="return confirm('¿Eliminar esta cita?');">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(citas)}">
+                    <td colspan="6" class="text-center text-muted py-4">No hay citas médicas registradas.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(titulo='Usuarios', content=~{::section})}">
+<body>
+<section>
+    <div class="d-flex justify-content-between align-items-start flex-wrap mb-4">
+        <div>
+            <h2 class="mc-page-title">Gestión de Usuarios</h2>
+            <p class="mc-page-subtitle mb-0">Administra las cuentas y roles del sistema MediCare.</p>
+        </div>
+        <a th:href="@{/usuarios/nuevo}" class="btn btn-mc-primary">
+            <i class="bi bi-plus-lg me-1"></i>Nuevo Usuario
+        </a>
+    </div>
+
+    <div class="mc-card">
+        <div class="table-responsive">
+            <table class="mc-table">
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="usuario : ${usuarios}">
+                    <td th:text="${usuario.nombre}">Nombre</td>
+                    <td th:text="${usuario.email}">correo@medicare.com</td>
+                    <td>
+                        <span class="mc-badge mc-badge-role" th:text="${usuario.rol != null ? usuario.rol.nombre : 'Sin rol'}">ROL</span>
+                    </td>
+                    <td>
+                        <span th:if="${usuario.activo}" class="mc-badge mc-badge-active">Activo</span>
+                        <span th:unless="${usuario.activo}" class="mc-badge mc-badge-inactive">Inactivo</span>
+                    </td>
+                    <td class="text-end">
+                        <a th:href="@{/usuarios/detalle/{id}(id=${usuario.id})}" class="btn btn-sm btn-mc-outline me-1">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a th:href="@{/usuarios/editar/{id}(id=${usuario.id})}" class="btn btn-sm btn-mc-outline me-1">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a th:href="@{/usuarios/eliminar/{id}(id=${usuario.id})}" class="btn btn-sm btn-mc-danger"
+                           onclick="return confirm('¿Eliminar este usuario?');">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(usuarios)}">
+                    <td colspan="5" class="text-center text-muted py-4">No hay usuarios registrados.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

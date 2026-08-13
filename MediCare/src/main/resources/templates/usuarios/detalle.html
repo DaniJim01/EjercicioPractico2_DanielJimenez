@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(titulo='Detalle de Usuario', content=~{::section})}">
+<body>
+<section>
+    <h2 class="mc-page-title">Detalle de Usuario</h2>
+    <p class="mc-page-subtitle">Información completa de la cuenta.</p>
+
+    <div class="mc-card" style="max-width: 560px;">
+        <div class="mb-3">
+            <span class="text-muted small d-block">Nombre</span>
+            <span class="fw-semibold" th:text="${usuario.nombre}">Nombre</span>
+        </div>
+        <div class="mb-3">
+            <span class="text-muted small d-block">Correo</span>
+            <span class="fw-semibold" th:text="${usuario.email}">correo@medicare.com</span>
+        </div>
+        <div class="mb-3">
+            <span class="text-muted small d-block">Rol</span>
+            <span class="mc-badge mc-badge-role" th:text="${usuario.rol != null ? usuario.rol.nombre : 'Sin rol'}">ROL</span>
+        </div>
+        <div class="mb-3">
+            <span class="text-muted small d-block">Estado</span>
+            <span th:if="${usuario.activo}" class="mc-badge mc-badge-active">Activo</span>
+            <span th:unless="${usuario.activo}" class="mc-badge mc-badge-inactive">Inactivo</span>
+        </div>
+        <div class="mb-4">
+            <span class="text-muted small d-block">Fecha de creación</span>
+            <span class="fw-semibold" th:text="${usuario.fechaCreacion}">Fecha</span>
+        </div>
+
+        <a th:href="@{/usuarios}" class="btn btn-mc-outline">
+            <i class="bi bi-arrow-left me-1"></i>Volver
+        </a>
+    </div>
+</section>
+</body>
+</html>

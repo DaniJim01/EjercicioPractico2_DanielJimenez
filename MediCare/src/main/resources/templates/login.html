@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ingresar | MediCare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+<div class="mc-login-wrapper">
+    <div class="mc-login-card">
+        <div class="text-center mb-4">
+            <div class="mc-login-logo"><i class="bi bi-heart-pulse-fill"></i></div>
+            <h4 class="fw-bold mb-0">MediCare</h4>
+            <p class="text-muted small">Ingresa a tu cuenta para continuar</p>
+        </div>
+
+        <div th:if="${param.error}" class="alert alert-danger py-2 small">
+            Correo o contraseña incorrectos.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success py-2 small">
+            Sesión cerrada correctamente.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" name="username" class="form-control" placeholder="correo@medicare.com" required/>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required/>
+            </div>
+            <button type="submit" class="btn btn-mc-primary w-100">Ingresar</button>
+        </form>
+
+        <hr class="my-4"/>
+        <p class="text-muted small text-center mb-0">
+            Usuarios de prueba: admin@medicare.com · medico@medicare.com · paciente@medicare.com<br/>
+            Contraseña: 12345
+        </p>
+    </div>
+</div>
+</body>
+</html>

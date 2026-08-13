@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{fragments/layout :: layout(titulo='Inicio', content=~{::section})}">
+<body>
+<section>
+    <div class="mc-hero mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-6 mb-3">Bienvenido a MediCare</h1>
+                <p class="mb-4" style="opacity:0.95;">
+                    Plataforma para la gestión de usuarios, roles y citas médicas del centro de salud.
+                    Administra tu información de forma simple, segura y ordenada.
+                </p>
+                <a th:href="@{/login}" sec:authorize="!isAuthenticated()" class="btn btn-light fw-semibold px-4 py-2" style="border-radius:10px;">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar al sistema
+                </a>
+                <a th:href="@{/citas}" sec:authorize="isAuthenticated()" class="btn btn-light fw-semibold px-4 py-2" style="border-radius:10px;">
+                    <i class="bi bi-calendar2-heart me-1"></i> Ver Citas Médicas
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="mc-card h-100">
+                <div class="mc-feature-icon"><i class="bi bi-people-fill"></i></div>
+                <h5 class="fw-semibold">Gestión de Usuarios</h5>
+                <p class="text-muted mb-0">Administra las cuentas del sistema y asigna roles de forma sencilla.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mc-card h-100">
+                <div class="mc-feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                <h5 class="fw-semibold">Roles y Seguridad</h5>
+                <p class="text-muted mb-0">Control de acceso granular según el rol: Admin, Médico o Paciente.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mc-card h-100">
+                <div class="mc-feature-icon"><i class="bi bi-calendar2-heart-fill"></i></div>
+                <h5 class="fw-semibold">Citas Médicas</h5>
+                <p class="text-muted mb-0">Consulta, agenda y gestiona las citas médicas del centro de salud.</p>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
